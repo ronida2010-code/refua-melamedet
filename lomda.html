@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="הלומדה של רפואה משלימה מלמדת - שיעורים קצרים בליווי רופא">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>הלומדה של רפואה משלימה מלמדת</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: same botanical brand as the clinic entrance; hero pairs the promise with a live-looking lesson screen, then a quiet scroll that answers "is this for me?" and ends on two clear choices */
+:root{
+  --bg:#f1f6f3; --surface:#ffffff; --ink:#173a34; --muted:#557069; --line:#d3e2db;
+  --sage:#8fb8a3; --mist:#dcebe3; --leaf:#3c8a5e; --leaf-soft:#e2f1e7; --sun:#c98a1e; --sun-soft:#fbf0d9;
+  --doc:#1f5f7a; --doc-soft:#e1eef3;
+  --deep:#173a34; --on-deep:#eef6f2; --on-deep-muted:#b5cec4;
+  --focus:#2b6fd6;
+  --brand:"Suez One","Heebo",serif; --body:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1c19; --surface:#152723; --ink:#e6f1ec; --muted:#9db8ae; --line:#24403a;
+  --sage:#4f7f69; --mist:#1a312b; --leaf:#8fd4a9; --leaf-soft:#183528; --sun:#f0c06a; --sun-soft:#3a2d14;
+  --doc:#8cc6dd; --doc-soft:#163039;
+  --deep:#0a1513; --on-deep:#e6f1ec; --on-deep-muted:#9db8ae; --focus:#80b2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1c19; --surface:#152723; --ink:#e6f1ec; --muted:#9db8ae; --line:#24403a;
+  --sage:#4f7f69; --mist:#1a312b; --leaf:#8fd4a9; --leaf-soft:#183528; --sun:#f0c06a; --sun-soft:#3a2d14;
+  --doc:#8cc6dd; --doc-soft:#163039;
+  --deep:#0a1513; --on-deep:#e6f1ec; --on-deep-muted:#9db8ae; --focus:#80b2ff; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:10px}
+.h2{font-family:var(--brand);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}
+.sub{color:var(--muted);max-width:60ch}
+.sec{padding-block:4rem}
+.sec-head{display:grid;gap:.6rem;margin-bottom:2rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:1.02rem;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2}
+.btn-main{background:var(--leaf);color:var(--bg)}
+.btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* top */
+.top{padding-block:22px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--brand);font-weight:400;font-size:1.35rem;line-height:1.1;display:block}
+.brand small{display:block;font-size:.82rem;color:var(--muted)}
+.top-link{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none}
+.top-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.top-link:hover{border-color:var(--leaf)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:2rem 4rem}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:min(760px,110vw);height:auto;left:-160px;top:-60px}
+.hero-bg .b1{fill:var(--mist)}
+.hero-bg .b2{fill:none;stroke:var(--sage);stroke-width:1.5;opacity:.5}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero-text{display:grid;gap:1.1rem}
+.kicker{font-size:.9rem;font-weight:500;color:var(--leaf);letter-spacing:.05em}
+h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.2rem,5.6vw,3.7rem);line-height:1.15}
+h1 em{font-style:normal;color:var(--leaf)}
+.lead{font-size:1.18rem;color:var(--muted);font-weight:300;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.95rem;color:var(--muted);margin-top:.4rem}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+
+/* lesson phone */
+.phone{justify-self:center;width:100%;max-width:330px;background:var(--surface);border:1px solid var(--line);border-radius:36px;padding:14px;box-shadow:0 30px 60px -30px rgba(23,58,52,.55)}
+.screen{border-radius:26px;background:var(--bg);padding:20px 18px 22px;display:grid;gap:14px}
+.sc-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+.sample{font-size:.7rem;font-weight:700;letter-spacing:.05em;background:var(--sun-soft);color:var(--sun);padding:2px 10px;border-radius:999px}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:40%;background:var(--leaf);border-radius:99px}
+.sc-step{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-title{font-family:var(--brand);font-weight:400;font-size:1.4rem;line-height:1.25}
+.sc-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.sc-card p{font-size:.95rem}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale span{display:grid;place-items:center;height:36px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scale span.on{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.scale-l{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.sc-next{display:flex;justify-content:center;padding:11px;border-radius:12px;background:var(--leaf);color:var(--bg);font-weight:700;font-size:.95rem}
+
+/* for whom */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.who div{display:grid;gap:6px;padding-top:16px;border-top:3px solid var(--sage)}
+.who b{font-size:1.12rem}
+.who p{color:var(--muted);font-size:1rem}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.role-card{--c:var(--leaf);--soft:var(--leaf-soft);display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.role-card.pat{--c:var(--sun);--soft:var(--sun-soft)}
+.role-card.doc{--c:var(--doc);--soft:var(--doc-soft)}
+.r-tag{justify-self:start;font-size:.85rem;font-weight:700;padding:3px 14px;border-radius:999px;background:var(--soft);color:var(--c)}
+.role-card h3{font-size:1.2rem;line-height:1.35}
+.role-card p{color:var(--muted);font-size:1rem}
+
+/* media */
+.media-band{padding-top:0}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.art{margin:0;display:grid;gap:10px}
+.art svg{width:100%;height:auto;display:block}
+.art figcaption{font-size:.9rem;color:var(--muted)}
+.media-text{display:grid;gap:1rem}
+.video{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--deep);color:var(--on-deep)}
+.video .play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--on-deep);display:grid;place-items:center}
+.video .play svg{width:22px;height:22px;fill:var(--deep)}
+.video p{color:var(--on-deep-muted);font-size:.92rem}
+
+/* modules */
+.mods-band{background:var(--surface);border-block:1px solid var(--line)}
+.mods{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:m}
+.mods li{counter-increment:m;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.mods li::before{content:counter(m);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--leaf-soft);color:var(--leaf);font-family:var(--brand);font-size:1.3rem}
+.mods h3{font-size:1.1rem;font-weight:700}
+.mods p{color:var(--muted);font-size:.95rem}
+.mods .len{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.how div{display:grid;gap:8px;align-content:start}
+.how .role{justify-self:start;font-size:.82rem;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--leaf-soft);color:var(--leaf)}
+.how .role.sun{background:var(--sun-soft);color:var(--sun)}
+.how h3{font-size:1.2rem}
+.how p{color:var(--muted);font-size:1rem}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--muted)}
+
+/* decision */
+.decide{background:var(--deep);color:var(--on-deep);padding-block:4rem}
+.decide .wrap{display:grid;gap:1.6rem;justify-items:start}
+.decide .h2{color:var(--on-deep)}
+.decide .sub{color:var(--on-deep-muted)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.choice{display:grid;gap:8px;padding:22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--on-deep) 18%,transparent);background:color-mix(in srgb,var(--on-deep) 6%,transparent)}
+.choice b{font-size:1.15rem}
+.choice p{color:var(--on-deep-muted);font-size:.98rem}
+.choice .btn{justify-self:start;margin-top:6px}
+.choice .btn-light{background:var(--on-deep);color:var(--deep)}
+.contact{font-weight:700;color:var(--on-deep);user-select:all}
+
+footer{padding-block:1.6rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .who,.how,.choices,.roles,.media{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .mods li{grid-template-columns:48px minmax(0,1fr)}
+  .mods li::before{width:42px;height:42px}
+  .mods .len{grid-column:2}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="רפואה משלימה מלמדת">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="var(--mist)" stroke="var(--sage)" stroke-width="1.5"/>
+        <path d="M24 37 C24 28 24 20 24 12" stroke="var(--leaf)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M24 26 C17 26 13 21 13 15 C19 15 24 19 24 26Z" fill="var(--leaf)" opacity=".85"/>
+        <path d="M24 21 C31 21 35 16 35 10 C29 10 24 14 24 21Z" fill="var(--sage)"/>
+      </svg>
+      <span><b>רפואה משלימה מלמדת</b><small>הלומדה למטופלים</small></span>
+    </a>
+    <a class="top-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>חזרה לדף הנחיתה</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 800 600">
+        <path class="b1" d="M420 40 C560 10 760 90 770 250 C780 420 640 560 470 560 C300 560 170 470 150 330 C130 190 280 70 420 40Z"/>
+        <path class="b2" d="M470 120 C600 110 700 190 700 300 C700 420 600 500 480 500"/>
+        <path class="b2" d="M450 170 C560 165 640 220 640 300 C640 390 570 450 480 452"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="kicker">לומדה אישית בליווי רופא</span>
+        <h1 id="hero-title">להבין את הגוף שלך, <em>שיעור אחר שיעור</em></h1>
+        <p class="lead">שיעורים קצרים מהנייד, שמכינים אותך לטיפול ומלמדים איך לשמור על התוצאות גם בבית. רופא המרפאה מתאים את התוכנית למצבך.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#decide">אני רוצה להצטרף <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#modules">מה לומדים?</a>
+        </div>
+        <div class="facts"><span>שיעורים של 5 עד 10 דקות</span><span>בקצב שלך</span><span>מכל טלפון</span></div>
+      </div>
+
+      <div class="phone" aria-label="דוגמה למסך בלומדה">
+        <div class="screen">
+          <div class="sc-top"><span>הלומדה שלי</span><span class="sample">דוגמה</span></div>
+          <div class="prog" aria-hidden="true"><i></i></div>
+          <span class="sc-step">שיעור 2 מתוך 5</span>
+          <h2 class="sc-title">להקשיב לגוף</h2>
+          <div class="sc-card">
+            <p>איך הייתה רמת האנרגיה שלך הבוקר?</p>
+            <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+            <div class="scale-l"><span>נמוכה מאוד</span><span>גבוהה מאוד</span></div>
+          </div>
+          <span class="sc-next">לשאלה הבאה</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="who-title">מה יש כאן בשבילך?</h2>
+        <p class="sub">המרפאה מחברת בין שלושה שותפים. כל אחד מקבל משהו אחר.</p>
+      </div>
+      <div class="roles">
+        <article class="role-card pat">
+          <span class="r-tag">מטופלים</span>
+          <h3>להגיע לטיפול מוכנים ולהמשיך בבית</h3>
+          <p>שיעורים קצרים שמסבירים מה קורה בגוף, מכינים לשיחה עם המטפל ונותנים כלים לשמור על השיפור.</p>
+        </article>
+        <article class="role-card ther">
+          <span class="r-tag">מטפלים</span>
+          <h3>לקבל מקרים מסודרים בהנחיית רופא</h3>
+          <p>כל מקרה מגיע עם תיאור רפואי ודף שאלות לשיחה. המטופל מגיע אחרי שעבר את הלומדה, והשיחה מתחילה מהנקודה הנכונה.</p>
+        </article>
+        <article class="role-card doc">
+          <span class="r-tag">רופאים</span>
+          <h3>לשלב רפואה משלימה בצורה מבוקרת</h3>
+          <p>הרופא מפנה למטפלים, עוקב אחרי כל מקרה ומקבל מסקנות כתובות בסוף הטיפול.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec media-band" aria-labelledby="media-title">
+    <div class="wrap media">
+      <figure class="art">
+        <svg viewBox="0 0 400 320" role="img" aria-labelledby="art-cap">
+          <rect width="400" height="320" rx="24" fill="var(--mist)"/>
+          <circle cx="320" cy="70" r="46" fill="var(--sun-soft)"/>
+          <path d="M60 320 C70 250 100 230 130 226" fill="none" stroke="var(--sage)" stroke-width="2"/>
+          <path d="M92 270 C80 262 74 250 76 238 C88 240 96 252 92 270Z" fill="var(--sage)"/>
+          <path d="M112 242 C104 230 104 218 110 208 C120 214 122 228 112 242Z" fill="var(--leaf)" opacity=".7"/>
+          <circle cx="200" cy="120" r="38" fill="var(--surface)" stroke="var(--sage)" stroke-width="2"/>
+          <path d="M186 156 L186 176 M214 156 L214 176" stroke="var(--sage)" stroke-width="2"/>
+          <path d="M112 320 C114 236 140 184 200 176 C260 184 286 236 288 320Z" fill="var(--surface)" stroke="var(--sage)" stroke-width="2"/>
+          <path d="M200 186 L200 320" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <path d="M172 196 C166 240 163 280 162 320" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <path d="M228 196 C234 240 237 280 238 320" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round">
+            <line x1="200" y1="214" x2="212" y2="160"/>
+            <line x1="168" y1="238" x2="156" y2="186"/>
+            <line x1="232" y1="238" x2="246" y2="188"/>
+            <line x1="200" y1="262" x2="208" y2="210"/>
+          </g>
+          <g fill="var(--sun)">
+            <rect x="209" y="148" width="7" height="14" rx="2" transform="rotate(12 212 155)"/>
+            <rect x="152" y="174" width="7" height="14" rx="2" transform="rotate(-13 156 181)"/>
+            <rect x="243" y="176" width="7" height="14" rx="2" transform="rotate(16 246 183)"/>
+            <rect x="205" y="198" width="7" height="14" rx="2" transform="rotate(9 208 205)"/>
+          </g>
+          <g fill="var(--leaf)">
+            <circle cx="200" cy="214" r="4"/><circle cx="168" cy="238" r="4"/><circle cx="232" cy="238" r="4"/><circle cx="200" cy="262" r="4"/>
+            <circle cx="164" cy="290" r="3" opacity=".5"/><circle cx="236" cy="290" r="3" opacity=".5"/>
+          </g>
+        </svg>
+        <figcaption id="art-cap">דיקור סיני: מחטים דקות בנקודות לאורך מרידיאנים בגוף</figcaption>
+      </figure>
+      <div class="media-text">
+        <span class="kicker">רפואה סינית ודיקור</span>
+        <h2 class="h2" id="media-title">שיטה עתיקה, בליווי רפואי של היום</h2>
+        <p class="sub">דיקור סיני הוא אחד הטיפולים שהמרפאה משלבת. המטפל מחדיר מחטים דקות מאוד לנקודות מוגדרות בגוף. בלומדה תלמדו מה קורה בטיפול, למה הוא מתאים לכם ואיך להתכונן אליו.</p>
+        <div class="video" aria-label="מקום לסרטון היכרות">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 5v14L5 12z"/></svg></span>
+          <div><b>סרטון היכרות עם המרפאה</b><p>הסרטון יעלה כאן בקרוב.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mods-band" id="modules" aria-labelledby="mods-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="mods-title">מה לומדים</h2>
+        <p class="sub">חמישה שיעורים לפי הסדר. כל שיעור נפתח אחרי שמסיימים את הקודם.</p>
+      </div>
+      <ol class="mods">
+        <li><div><h3>היכרות עם הגישה המשלימה</h3><p>מה זה טיפול משלים, ואיך הוא עובד לצד הרפואה הקונבנציונלית.</p></div><span class="len">6 דק'</span></li>
+        <li><div><h3>להקשיב לגוף</h3><p>איך לזהות ולתעד תסמינים, אנרגיה, שינה ותיאבון.</p></div><span class="len">8 דק'</span></li>
+        <li><div><h3>הכנה לשיחה עם המטפל</h3><p>אילו שאלות המטפל ישאל, ואיך לענות עליהן בצורה שתעזור לטיפול.</p></div><span class="len">7 דק'</span></li>
+        <li><div><h3>תזונה והרגלים יומיומיים</h3><p>שינויים קטנים שתומכים בטיפול.</p></div><span class="len">10 דק'</span></li>
+        <li><div><h3>תרגול ומעקב בבית</h3><p>שגרה קצרה ויומן מעקב, כדי לראות את ההתקדמות לאורך זמן.</p></div><span class="len">9 דק'</span></li>
+      </ol>
+      <p class="note">תוכנית השיעורים היא דוגמה ותתעדכן לפני ההשקה.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="how-title">איך זה עובד</h2>
+      </div>
+      <div class="how">
+        <div><span class="role">רופא המרפאה</span><h3>מתאים לך תוכנית</h3><p>הרופא בוחן את המצב שלך ופותח לך גישה ללומדה.</p></div>
+        <div><span class="role">את/ה</span><h3>לומד/ת בקצב שלך</h3><p>שיעורים קצרים מהטלפון, מתי שנוח לך.</p></div>
+        <div><span class="role sun">המטפל</span><h3>ממשיך איתך מכאן</h3><p>בפגישה, המטפל מכיר את התשובות שלך ומתחיל מהנקודה הנכונה.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2" id="faq-title">שאלות נפוצות</h2></div>
+      <div class="faq">
+        <details><summary>צריך ידע מוקדם או מחשב?</summary><p>לא. מספיק טלפון עם אינטרנט, וההסברים כתובים בשפה פשוטה.</p></details>
+        <details><summary>כמה זמן לוקחת כל הלומדה?</summary><p>כ-40 דקות בסך הכול, מחולקות לחמישה שיעורים קצרים. אפשר לעצור ולהמשיך מאותה נקודה.</p></details>
+        <details><summary>האם הלומדה מחליפה את הטיפול?</summary><p>לא. הלומדה מכינה אותך לטיפול ומלווה אותו. הטיפול עצמו מתקיים מול המטפל ובהנחיית הרופא.</p></details>
+        <details><summary>איך מקבלים גישה?</summary><p>הגישה נפתחת בהזמנה של רופא המרפאה. אחרי ההזמנה מגיע אליך אימייל עם קישור לבחירת סיסמה.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="decide" aria-labelledby="decide-title">
+    <div class="wrap">
+      <h2 class="h2" id="decide-title">רוצים להצטרף?</h2>
+      <p class="sub">בוחרים את האפשרות שמתאימה לכם.</p>
+      <div class="choices">
+        <div class="choice">
+          <b>מתעניין/ת ועדיין אין לי חשבון</b>
+          <p>צרו קשר עם המרפאה. הרופא יבדוק אם הלומדה מתאימה לכם ויפתח לכם גישה.</p>
+          <p>יצירת קשר: <span class="contact">פרטי הקשר יתעדכנו בקרוב</span></p>
+        </div>
+        <div class="choice">
+          <b>כבר קיבלתי הזמנה</b>
+          <p>היכנסו לאתר המרפאה ובחרו "כניסת מטופלים".</p>
+          <a class="btn btn-light" href="index.html">כניסה לאתר <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© רפואה משלימה מלמדת</span>
+    <span>המידע באתר אינו מחליף ייעוץ או טיפול רפואי אישי.</span>
+  </div>
+</footer>
+
+</html>

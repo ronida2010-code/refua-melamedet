@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="רפואה משלימה מלמדת - כניסה למטופלים, מטפלים ורופא">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>רפואה משלימה מלמדת</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: a calm botanical hero carries the brand and three large entrance doors; each door opens its own welcome view (#doctor / #therapist / #patient) */
+:root{
+  --bg:#f1f6f3; --surface:#ffffff; --ink:#173a34; --muted:#557069; --line:#d3e2db;
+  --sage:#8fb8a3; --mist:#dcebe3;
+  --doc:#1f5f7a; --doc-soft:#e1eef3;
+  --ther:#3c8a5e; --ther-soft:#e2f1e7;
+  --pat:#c98a1e; --pat-soft:#fbf0d9;
+  --focus:#2b6fd6;
+  --brand:"Suez One","Heebo",serif;
+  --body:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1c19; --surface:#152723; --ink:#e6f1ec; --muted:#9db8ae; --line:#24403a;
+  --sage:#4f7f69; --mist:#1a312b;
+  --doc:#8cc6dd; --doc-soft:#163039; --ther:#8fd4a9; --ther-soft:#183528; --pat:#f0c06a; --pat-soft:#3a2d14; --focus:#80b2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1c19; --surface:#152723; --ink:#e6f1ec; --muted:#9db8ae; --line:#24403a;
+  --sage:#4f7f69; --mist:#1a312b;
+  --doc:#8cc6dd; --doc-soft:#163039; --ther:#8fd4a9; --ther-soft:#183528; --pat:#f0c06a; --pat-soft:#3a2d14; --focus:#80b2ff; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:10px}
+
+/* top bar */
+.top{padding-block:22px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{font-family:var(--brand);font-weight:400;font-size:1.45rem;line-height:1.1;display:block}
+.brand small{display:block;font-size:.82rem;color:var(--muted);letter-spacing:.03em}
+.top-link{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:500;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none}
+.top-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.top-link:hover{border-color:var(--ther)}
+.newcomer{font-size:1rem;color:var(--muted)}
+.newcomer a{color:var(--ther);font-weight:700}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:2rem 4.5rem}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:min(820px,120vw);height:auto;left:-180px;top:-120px;opacity:.9}
+.hero-bg .b1{fill:var(--mist)}
+.hero-bg .b2{fill:none;stroke:var(--sage);stroke-width:1.5;opacity:.55}
+.hero .wrap{position:relative;display:grid;gap:2.6rem}
+.intro{display:grid;gap:1rem;max-width:680px}
+.kicker{font-size:.9rem;font-weight:500;color:var(--ther);letter-spacing:.05em}
+h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.15}
+h1 em{font-style:normal;color:var(--ther)}
+.lead{font-size:1.18rem;color:var(--muted);font-weight:300;max-width:56ch}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.door{--c:var(--ther);--soft:var(--ther-soft);position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;box-shadow:0 1px 0 var(--line),0 14px 34px -22px rgba(23,58,52,.45);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.door:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 1px 0 var(--line),0 22px 40px -22px rgba(23,58,52,.55)}
+.door.doc{--c:var(--doc);--soft:var(--doc-soft)}
+.door.pat{--c:var(--pat);--soft:var(--pat-soft)}
+.icon{width:64px;height:64px;border-radius:18px;background:var(--soft);display:grid;place-items:center}
+.icon svg{width:36px;height:36px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door h2{font-size:1.45rem;font-weight:700}
+.door p{color:var(--muted);font-size:1rem}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:12px 18px;border-radius:14px;background:var(--c);color:var(--bg);font-weight:700}
+.go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .2s}
+.door:hover .go svg{transform:translateX(-4px)}
+@media (prefers-reduced-motion:reduce){.door,.go svg{transition:none}.door:hover{transform:none}.door:hover .go svg{transform:none}}
+
+/* values strip */
+.values{border-top:1px solid var(--line);padding-block:2.4rem}
+.values ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.values li{display:grid;gap:4px}
+.values b{font-size:1.05rem}
+.values span{color:var(--muted);font-size:.95rem}
+
+footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+
+/* role view */
+.view{padding-block:2rem 4rem}
+.panel{--c:var(--ther);--soft:var(--ther-soft);max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:22px;padding:clamp(24px,5vw,44px);display:grid;gap:18px;box-shadow:0 14px 34px -22px rgba(23,58,52,.45)}
+.panel.doc{--c:var(--doc);--soft:var(--doc-soft)}
+.panel.pat{--c:var(--pat);--soft:var(--pat-soft)}
+.panel h2{font-family:var(--brand);font-weight:400;font-size:clamp(1.7rem,4.5vw,2.4rem)}
+.badge{justify-self:start;font-size:.85rem;font-weight:500;padding:4px 14px;border-radius:999px;background:var(--soft);color:var(--c)}
+.panel .lead{max-width:none}
+.status{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:16px 18px}
+.status .dot{width:12px;height:12px;border-radius:50%;background:var(--c);margin-top:8px;flex:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.back{justify-self:start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;padding:10px 4px;color:var(--muted)}
+.back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.back:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  .doors,.values ul{grid-template-columns:minmax(0,1fr)}
+  .door{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto;column-gap:16px;align-items:center}
+  .door .icon{grid-row:1 / span 2}
+  .door h2{align-self:end}
+  .door p{align-self:start}
+  .door .go{grid-column:1 / -1}
+}
+@media (max-width:480px){body{font-size:17px}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="רפואה משלימה מלמדת, לדף הבית">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="var(--mist)" stroke="var(--sage)" stroke-width="1.5"/>
+        <path d="M24 37 C24 28 24 20 24 12" stroke="var(--ther)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M24 26 C17 26 13 21 13 15 C19 15 24 19 24 26Z" fill="var(--ther)" opacity=".85"/>
+        <path d="M24 21 C31 21 35 16 35 10 C29 10 24 14 24 21Z" fill="var(--sage)"/>
+      </svg>
+      <span><b>רפואה משלימה מלמדת</b><small>מרפאה בניהול רפואי</small></span>
+    </a>
+    <a class="top-link" href="lomda.html">מה זו הלומדה?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 800 600">
+        <path class="b1" d="M420 40 C560 10 760 90 770 250 C780 420 640 560 470 560 C300 560 170 470 150 330 C130 190 280 70 420 40Z"/>
+        <path class="b2" d="M470 120 C600 110 700 190 700 300 C700 420 600 500 480 500"/>
+        <path class="b2" d="M450 170 C560 165 640 220 640 300 C640 390 570 450 480 452"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="intro">
+        <span class="kicker">ברוכים הבאים</span>
+        <h1 id="hero-title">טיפול שמלמד <em>להבין את הגוף</em></h1>
+        <p class="lead">רופא המרפאה מלווה כל מטופל ומטפל לאורך הדרך. בחרו את הכניסה שלכם:</p>
+      </div>
+
+      <nav class="doors" aria-label="בחירת כניסה">
+        <a class="door pat" href="#patient">
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg></span>
+          <h2>כניסת מטופלים</h2>
+          <p>ההדרכה האישית שלך והכנה לטיפול.</p>
+          <span class="go">כניסה <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="door ther" href="#therapist">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 13c2-1 4-1 6 1l3 3"/><path d="M20 13c-2-1-4-1-6 1"/><path d="M12 11c-3-2-4-5-2-7 1 1 2 2 2 4 0-2 1-3 2-4 2 2 1 5-2 7z"/><path d="M3 18h6M15 18h6"/></svg></span>
+          <h2>כניסת מטפלים</h2>
+          <p>המקרים שהופנו אליך וכלי העבודה.</p>
+          <span class="go">כניסה <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="door doc" href="#doctor">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>
+          <h2>כניסת רופא</h2>
+          <p>ניהול המרפאה, הפניות ומסקנות.</p>
+          <span class="go">כניסה <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+      </nav>
+      <p class="newcomer">עוד אין לכם חשבון? <a href="lomda.html">הכירו את הלומדה</a></p>
+    </div>
+  </section>
+
+  <section class="values" aria-label="על המרפאה">
+    <div class="wrap">
+      <ul>
+        <li><b>בהנחיית רופא</b><span>כל תהליך טיפולי מתחיל ונבחן אצל רופא המרפאה.</span></li>
+        <li><b>מטפלים מלווים</b><span>המטפל מקבל את המקרה ומנהל את השיחה עם המטופל.</span></li>
+        <li><b>למידה לאורך הדרך</b><span>המטופל מקבל הדרכה שמותאמת למצבו.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<main id="role" class="view" hidden>
+  <div class="wrap">
+    <div class="panel" id="panel">
+      <span class="badge" id="r-badge"></span>
+      <h2 id="r-title"></h2>
+      <p class="lead" id="r-lead"></p>
+      <div class="status"><span class="dot" aria-hidden="true"></span><p id="r-status"></p></div>
+      <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>חזרה לדף הבית</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© רפואה משלימה מלמדת</span>
+    <span>המידע באתר אינו מחליף ייעוץ או טיפול רפואי אישי.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var roles={
+    patient:{cls:"pat",badge:"מטופלים",title:"שלום, טוב שהגעת",lead:"כאן תמצא/י את ההדרכה האישית שלך לקראת הטיפול ובמהלכו.",status:"אזור המטופלים נמצא בהקמה ויפתח בקרוב. בינתיים, המטפל שלך ייצור איתך קשר."},
+    therapist:{cls:"ther",badge:"מטפלים",title:"ברוך/ה הבא/ה, מטפל/ת",lead:"כאן יופיעו המקרים שהרופא הפנה אליך, דפי השאלות לשיחה וטופס המסקנות.",status:"אזור המטפלים נמצא בהקמה ויפתח בקרוב."},
+    doctor:{cls:"doc",badge:"רופא המרפאה",title:"ניהול המרפאה",lead:"כאן תנהל את ההפניות למטפלים ותקבל את המסקנות מכל טיפול.",status:"אזור הניהול נמצא בהקמה ויפתח בקרוב."}
+  };
+  var home=document.getElementById("home"),role=document.getElementById("role"),panel=document.getElementById("panel");
+  function show(){
+    var key=(location.hash||"").slice(1),r=roles[key];
+    if(!r){home.hidden=false;role.hidden=true;return;}
+    panel.className="panel "+r.cls;
+    document.getElementById("r-badge").textContent=r.badge;
+    document.getElementById("r-title").textContent=r.title;
+    document.getElementById("r-lead").textContent=r.lead;
+    document.getElementById("r-status").textContent=r.status;
+    home.hidden=true;role.hidden=false;window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);show();
+})();
+</script>
+
+</html>
